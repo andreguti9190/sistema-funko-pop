@@ -1,0 +1,143 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ingresar — TiendaApp</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0a; --surface: #111; --border: #222;
+    --accent: #e8ff47; --text: #f0f0f0; --muted: #666; --error: #ff4d4d;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg); color: var(--text);
+    font-family: 'DM Sans', sans-serif; min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+  }
+
+  /* LEFT PANEL */
+  .left {
+    padding: 3rem; display: flex; flex-direction: column; justify-content: space-between;
+    border-right: 1px solid var(--border);
+  }
+  .logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.4rem; }
+  .logo span { color: var(--accent); }
+  .left-content { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+  .left-content h2 {
+    font-family: 'Syne', sans-serif; font-size: clamp(2rem, 3vw, 3rem);
+    font-weight: 800; line-height: 1.1; letter-spacing: -1px; margin-bottom: 1rem;
+  }
+  .left-content h2 em { color: var(--accent); font-style: normal; }
+  .left-content p { color: var(--muted); line-height: 1.7; max-width: 380px; }
+  .left-footer { color: var(--muted); font-size: 0.8rem; }
+
+  /* DECORATIVE */
+  .deco {
+    margin-top: 3rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+  }
+  .deco-box {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 1.2rem;
+  }
+  .deco-box .icon { font-size: 1.5rem; margin-bottom: .5rem; }
+  .deco-box p { font-size: 0.8rem; color: var(--muted); }
+
+  /* RIGHT PANEL */
+  .right {
+    padding: 3rem; display: flex; flex-direction: column; justify-content: center;
+    align-items: center;
+  }
+  .form-box { width: 100%; max-width: 380px; }
+  .form-box h1 { font-family: 'Syne', sans-serif; font-size: 1.8rem; font-weight: 800; margin-bottom: .4rem; }
+  .form-box .subtitle { color: var(--muted); font-size: 0.9rem; margin-bottom: 2rem; }
+  .form-box .subtitle a { color: var(--accent); text-decoration: none; }
+
+  .error-box {
+    background: rgba(255,77,77,.1); border: 1px solid rgba(255,77,77,.3);
+    color: var(--error); padding: .9rem 1.2rem; border-radius: 10px;
+    font-size: 0.88rem; margin-bottom: 1.5rem; display: flex; align-items: center; gap: .5rem;
+  }
+
+  label { display: block; font-size: 0.82rem; color: var(--muted); margin-bottom: .4rem; letter-spacing: .5px; }
+  input[type=email], input[type=password], input[type=text] {
+    width: 100%; background: var(--surface); border: 1px solid var(--border);
+    color: var(--text); padding: .85rem 1.1rem; border-radius: 10px;
+    font-size: 0.95rem; font-family: inherit; outline: none;
+    transition: border-color .2s;
+  }
+  input:focus { border-color: var(--accent); }
+  .field { margin-bottom: 1.2rem; }
+
+  .btn-submit {
+    width: 100%; background: var(--accent); color: #000;
+    padding: .95rem; border: none; border-radius: 10px;
+    font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem;
+    cursor: pointer; transition: opacity .2s, transform .2s; margin-top: .5rem;
+  }
+  .btn-submit:hover { opacity: 0.88; transform: translateY(-1px); }
+
+  .divider { text-align: center; color: var(--muted); font-size: 0.82rem; margin: 1.5rem 0; position: relative; }
+  .divider::before, .divider::after {
+    content: ''; position: absolute; top: 50%; width: 42%; height: 1px;
+    background: var(--border);
+  }
+  .divider::before { left: 0; } .divider::after { right: 0; }
+
+  @media (max-width: 768px) {
+    body { grid-template-columns: 1fr; }
+    .left { display: none; }
+    .right { padding: 2rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="left">
+  <div class="logo">tienda<span>.</span>app</div>
+  <div class="left-content">
+    <h2>Hola de <em>nuevo</em>, bienvenido.</h2>
+    <p>Ingresá con tu cuenta para ver tus compras, seguir pedidos y acceder a ofertas exclusivas.</p>
+    <div class="deco">
+      <div class="deco-box"><div class="icon">🔒</div><p>Acceso seguro</p></div>
+      <div class="deco-box"><div class="icon">📦</div><p>Seguí tus pedidos</p></div>
+      <div class="deco-box"><div class="icon">⭐</div><p>Ofertas exclusivas</p></div>
+      <div class="deco-box"><div class="icon">💳</div><p>Pago en cuotas</p></div>
+    </div>
+  </div>
+  <div class="left-footer">© 2025 tienda.app</div>
+</div>
+
+<div class="right">
+  <div class="form-box">
+    <h1>Ingresar</h1>
+    <p class="subtitle">¿No tenés cuenta? <a href="{% url 'signup' %}">Registrarte gratis</a></p>
+
+    {% if error %}
+    <div class="error-box">⚠ {{ error }}</div>
+    {% endif %}
+
+    <form method="POST" action="{% url 'login' %}">
+      {% csrf_token %}
+      <div class="field">
+        <label>EMAIL</label>
+        <input type="email" name="email" placeholder="tucorreo@ejemplo.com" required autofocus>
+      </div>
+      <div class="field">
+        <label>CONTRASEÑA</label>
+        <input type="password" name="clave" placeholder="••••••••" required>
+      </div>
+      <button type="submit" class="btn-submit">Ingresar →</button>
+    </form>
+
+    <div class="divider">o</div>
+    <p style="text-align:center;font-size:0.85rem;color:var(--muted);">
+      <a href="{% url 'inicio' %}" style="color:var(--muted);">← Volver al inicio</a>
+    </p>
+  </div>
+</div>
+
+</body>
+</html>

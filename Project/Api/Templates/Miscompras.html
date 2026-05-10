@@ -1,0 +1,148 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mis Compras — TiendaApp</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0a; --surface: #111; --border: #222;
+    --accent: #e8ff47; --text: #f0f0f0; --muted: #666;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; min-height: 100vh; }
+
+  nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 3rem; border-bottom: 1px solid var(--border);
+    position: sticky; top: 0; background: rgba(10,10,10,0.92); backdrop-filter: blur(12px); z-index: 100;
+  }
+  .logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.4rem; }
+  .logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 2rem; align-items: center; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.9rem; transition: color .2s; }
+  .nav-links a:hover { color: var(--text); }
+  .btn-nav { background: var(--accent); color: #000; padding: .55rem 1.3rem; border-radius: 999px; font-weight: 500; font-size: 0.9rem; text-decoration: none; }
+
+  .page { max-width: 900px; margin: 0 auto; padding: 4rem 3rem; }
+  .page-header { margin-bottom: 3rem; }
+  .page-header h1 { font-family: 'Syne', sans-serif; font-size: 2.5rem; font-weight: 800; letter-spacing: -1px; }
+  .page-header p { color: var(--muted); margin-top: .5rem; }
+
+  /* Si no hay sesión */
+  .no-auth {
+    text-align: center; padding: 5rem 2rem;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 20px;
+  }
+  .no-auth .icon { font-size: 3rem; margin-bottom: 1rem; }
+  .no-auth h2 { font-family: 'Syne', sans-serif; font-size: 1.5rem; margin-bottom: .5rem; }
+  .no-auth p { color: var(--muted); margin-bottom: 2rem; }
+  .btn-accent {
+    display: inline-block; background: var(--accent); color: #000; padding: .85rem 2rem;
+    border-radius: 999px; font-weight: 600; text-decoration: none; font-size: 0.95rem;
+  }
+
+  /* Orden card */
+  .orders { display: flex; flex-direction: column; gap: 1.2rem; }
+  .order-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 16px; padding: 1.5rem 2rem;
+    display: flex; align-items: center; justify-content: space-between; gap: 1.5rem;
+  }
+  .order-left { display: flex; align-items: center; gap: 1.5rem; }
+  .order-icon {
+    width: 54px; height: 54px; background: var(--border); border-radius: 12px;
+    display: flex; align-items: center; justify-content: center; font-size: 1.6rem; flex-shrink: 0;
+  }
+  .order-info h3 { font-family: 'Syne', sans-serif; font-size: 1rem; margin-bottom: .2rem; }
+  .order-info p { color: var(--muted); font-size: 0.83rem; }
+  .order-price { font-family: 'Syne', sans-serif; font-size: 1.2rem; font-weight: 700; color: var(--accent); white-space: nowrap; }
+  .status {
+    font-size: 0.75rem; padding: .3rem .8rem; border-radius: 999px;
+    letter-spacing: 1px; text-transform: uppercase; font-weight: 500;
+  }
+  .status.entregado { background: rgba(100,255,100,.1); color: #6fff6f; }
+  .status.en-camino { background: rgba(232,255,71,.15); color: var(--accent); }
+  .status.procesando { background: rgba(255,107,53,.1); color: #ff6b35; }
+
+  .empty-state {
+    text-align: center; padding: 5rem 2rem;
+    border: 2px dashed var(--border); border-radius: 20px;
+  }
+  .empty-state .icon { font-size: 3rem; margin-bottom: 1rem; }
+  .empty-state h2 { font-family: 'Syne', sans-serif; font-size: 1.4rem; margin-bottom: .5rem; }
+  .empty-state p { color: var(--muted); margin-bottom: 2rem; }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .page { padding: 2rem 1.5rem; }
+    .order-card { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="{% url 'inicio' %}" class="logo">tienda<span>.</span>app</a>
+  <div class="nav-links">
+    <a href="{% url 'inicio' %}">Inicio</a>
+    {% if request.session.id %}
+      <a href="{% url 'logout' %}" class="btn-nav">Salir</a>
+    {% else %}
+      <a href="{% url 'login' %}" class="btn-nav">Ingresar</a>
+    {% endif %}
+  </div>
+</nav>
+
+<div class="page">
+  {% if request.session.id %}
+    <div class="page-header">
+      <h1>Mis compras</h1>
+      <p>Historial de tus pedidos y su estado actual.</p>
+    </div>
+
+    <!-- Placeholder de órdenes — reemplazar con queryset real -->
+    <div class="orders">
+      <div class="order-card">
+        <div class="order-left">
+          <div class="order-icon">🎧</div>
+          <div class="order-info">
+            <h3>Auriculares Bluetooth Pro</h3>
+            <p>Pedido #00123 · 5 de mayo, 2025</p>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:1.5rem;">
+          <span class="status entregado">Entregado</span>
+          <div class="order-price">$29.999</div>
+        </div>
+      </div>
+      <div class="order-card">
+        <div class="order-left">
+          <div class="order-icon">⌚</div>
+          <div class="order-info">
+            <h3>Smartwatch Sport</h3>
+            <p>Pedido #00118 · 28 de abril, 2025</p>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:1.5rem;">
+          <span class="status en-camino">En camino</span>
+          <div class="order-price">$54.999</div>
+        </div>
+      </div>
+    </div>
+
+  {% else %}
+    <div class="no-auth">
+      <div class="icon">🔒</div>
+      <h2>Ingresá para ver tus compras</h2>
+      <p>Necesitás iniciar sesión para ver el historial de tus pedidos.</p>
+      <a href="{% url 'login' %}" class="btn-accent">Ingresar →</a>
+    </div>
+  {% endif %}
+</div>
+
+</body>
+</html>
