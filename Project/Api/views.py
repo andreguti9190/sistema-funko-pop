@@ -19,7 +19,9 @@ def Signup(request):
         elif form.is_valid():
             usuario = form.save(commit=False)
             usuario.clave = make_password(form.cleaned_data['clave'])
-            usuario.save()
+            user= usuario.save()
+            print(user)
+            request.session['id'] = user.id
             request.session['rol'] = 'user'
             return redirect('inicio') 
     else:

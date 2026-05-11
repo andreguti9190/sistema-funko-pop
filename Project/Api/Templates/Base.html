@@ -1,0 +1,32 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <title>Sistema funko Pop</title>
+</head>
+<body>
+  <header>
+    <div class="logo"></div>
+    <nav class="nav-links">
+      <a href="{% url 'inicio' %}">Inicio</a>
+      <a href="#">Productos</a>
+      <a href="#">Categorías</a>
+      {% if request.session.id %}
+        <a href="{% url 'MisCompras' %}">Mis compras</a>
+        <a href="{% url 'logout' %}" class="btn-nav">Salir</a>
+      {% else %}
+        <a href="{% url 'login' %}">Ingresar</a>
+        <a href="{% url 'signup' %}" class="btn-nav">Registrarse</a>
+      {% endif %}
+    </nav>
+  </header>
+  <main>
+    {% block content %}
+    {% endblock %}
+  </main>
+  <footer></footer>
+</body>
+</html>

@@ -4,4 +4,4 @@ from .models import Usuario
 class UsuarioForm(ModelForm):
     class Meta:
         model = Usuario
-        fields = ['email','telefono', 'clave']
+        fields = ['email','clave']
