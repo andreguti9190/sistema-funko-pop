@@ -1,9 +1,14 @@
 {% extends 'Base.html' %}
+{% block title %}Registrarse - Universo Pop{% endblock %}
+
 {% block content %}
-    <form method="post">
-      {% csrf_token %}
-      {{form}}
-      <button type="submit">Registrarse</button>
-      {{error}}
-    </form>
+    <div class="form-container">
+        <h2 class="form-title">Registrarse</h2>
+        <form method="post">
+          {% csrf_token %}
+          {{form}}
+          <button type="submit">Registrarse</button>
+          <span class="form-error">{{error}}</span>
+        </form>
+    </div>
 {% endblock %}

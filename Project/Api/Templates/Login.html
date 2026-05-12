@@ -1,9 +1,14 @@
 {% extends 'Base.html' %}
+{% block title %}Ingresar - Universo Pop{% endblock %}
+
 {% block content %}
-    <form method="post">
-      {% csrf_token %}
-      {{form.as_p}}
-      <button type="submit">Ingresar</button>
-      {{error}}
-    </form>
+    <div class="form-container">
+        <h2 class="form-title">Ingresar</h2>
+        <form method="post">
+          {% csrf_token %}
+          {{form.as_p}}
+          <button type="submit">Ingresar</button>
+          <span class="form-error">{{error}}</span>
+        </form>
+    </div>
 {% endblock %}
