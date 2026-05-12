@@ -13,17 +13,21 @@ def Signup(request):
     if request.method == 'POST':
         form = UsuarioForm(request.POST)
         data['form'] = form
-        usuariodb = Usuario.objects.filter(email=request.POST['email']).first()
+        usuariodb = Usuario.objects.filter(
+            email=request.POST['email']
+        ).first()
         if usuariodb:
             data['error'] = 'Usuario ya se encuentra registrado'
         elif form.is_valid():
             usuario = form.save(commit=False)
-            usuario.clave = make_password(form.cleaned_data['clave'])
-            user= usuario.save()
-            print(user)
-            request.session['id'] = user.id
+            usuario.clave = make_password(
+                form.cleaned_data['clave']
+            )
+            usuario.save()
+            print(usuario)
+            request.session['id'] = usuario.id
             request.session['rol'] = 'user'
-            return redirect('inicio') 
+            return redirect('inicio')
     else:
         data['form'] = UsuarioForm()
     return render(request, 'Signup.html', data)

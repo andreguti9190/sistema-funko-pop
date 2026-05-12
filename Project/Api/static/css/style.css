@@ -199,3 +199,100 @@ footer a:hover::after {
 .carousel-item {
     background: #660000;
 }
+
+.form-container {
+    width: 340px;
+    margin: 60px auto;
+    background: #111111;
+    padding: 2rem;
+    border-radius: 8px;
+    border: 1px solid #3D0C02;
+}
+
+.form-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    letter-spacing: 0.1em;
+    color: #f2f2f2;
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+    margin: 0;
+    background: transparent;
+    padding: 0;
+    border-radius: 0;
+    border: none;
+}
+
+form ul li {
+    color: #f2f2f2;
+}
+
+form p {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+form label {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1rem;
+    letter-spacing: 0.1em;
+    color: #C0C0C0;
+}
+
+form input {
+    background: #1a1a1a;
+    border: 1px solid #3D0C02;
+    border-radius: 4px;
+    padding: 0.6rem 0.8rem;
+    color: #f2f2f2;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.25s ease;
+}
+
+form input:focus {
+    border-color: #660000;
+}
+
+form button {
+    background: #660000;
+    color: #f2f2f2;
+    border: none;
+    border-radius: 4px;
+    padding: 0.7rem;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    transition: background 0.25s ease;
+    margin-top: 5px;
+}
+
+form button:hover {
+    background: #800000;
+}
+
+.form-error {
+    color: #f2f2f2;
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background: #f2f2f2;
+}
+
+main {
+    flex: 1;
+}
