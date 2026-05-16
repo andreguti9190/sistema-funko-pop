@@ -1,0 +1,17 @@
+{% extends 'Base.html' %}
+{% block title %}Ingresar - Universo Pop{% endblock %}
+
+{% block content %}
+    <a href="{% url 'crear_producto' %}">Crear Producto</a>
+    {% if productos %}
+    {% for prod in productos %}
+        <h4>{{prod.nombre}}</h4>
+        <img src="{{ prod.imagen.url }}" alt="{{ prod.nombre }}" height="300px">
+        <p>Descripción: {{ prod.descripcion }}</p>
+        <a href="{% url 'update_producto' prod.id %}">Actualizar</a>
+        <a href="{% url 'delete_producto' prod.id %}">Eliminar</a>
+    {% endfor %}
+    {% else %}
+        <h4>NO hay productos</h4>
+    {% endif %}
+{% endblock %}

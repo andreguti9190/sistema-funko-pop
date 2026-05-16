@@ -6,6 +6,6 @@ urlpatterns=[
     path('signup/', Signup, name='signup'),
     path('login/',Login, name='login'),
     path('logout/', Logout, name='logout'),
-    path('miscompras/', Miscompras, name='MisCompras'),
-    path('<int:id>/', Producto, name='producto')
+    path('catalogo/', Catalogo, name='catalogo'),
+    path('miscompras/', Miscompras, name='MisCompras')
 ]

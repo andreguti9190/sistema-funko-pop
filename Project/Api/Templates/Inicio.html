@@ -29,5 +29,13 @@
     <span class="carousel-control-next-icon"></span>
   </button>
 </div>
-
+<div class="productos_destacados">
+  {% for prod in productos %}
+    <div class="producto">
+      <img src="{{ prod.imagen.url }}" alt="{{ prod.nombre }}" height="300px">
+      <h4>{{prod.nombre}}</h4>
+      <p>Precio: ${{ prod.precio }}</p>
+    </div>
+  {% endfor %}
+</div>
 {% endblock %}

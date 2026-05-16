@@ -19,9 +19,11 @@
       </div>
       <nav class="nav-links">
         <a href="{% url 'inicio' %}">Inicio</a>
-        <a href="#">Productos</a>
-        <a href="#">Categorías</a>
-        {% if request.session.id %}
+        <a href="{% url 'catalogo' %}">Catálogo</a>
+        {% if request.session.rol == 'admin' %}
+          <a href="{% url 'productos_index' %}">Panel Admin</a>
+          <a href="{% url 'logout' %}" class="btn-nav">Salir</a>
+        {% elif request.session.id %}
           <a href="{% url 'MisCompras' %}">Mis compras</a>
           <a href="{% url 'logout' %}" class="btn-nav">Salir</a>
         {% else %}

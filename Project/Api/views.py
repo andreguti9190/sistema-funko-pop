@@ -5,10 +5,20 @@ from django.contrib.auth.hashers import make_password, check_password
 from django.shortcuts import render, redirect
 from .forms import UsuarioForm
 from .models import Usuario
+from Productos.models import Productos
 
 
 def Inicio(request):
-    return render(request, 'Inicio.html')
+    data = {}
+    productos = Productos.objects.order_by('-id')[:3]
+    data['productos'] = productos
+    return render(request, 'Inicio.html',data)
+
+def Catalogo(request):
+    data = {}
+    productos = Productos.objects.all()
+    data['productos'] = productos
+    return render(request, 'Catalogo.html',data)
 
 def Signup(request):
     data = {}
@@ -45,7 +55,7 @@ def Login(request):
             data['error'] = 'Contraseña incorrecta'
         else:
             request.session['id'] = usuariodb.id
-            if usuariodb.id_rol == 2:
+            if usuariodb.id_rol.id == 2:
                 request.session['rol'] = 'admin'
             else:
                 request.session['rol'] = 'user'
@@ -59,7 +69,4 @@ def Logout(request):
 
 def Miscompras(request):
     return render(request, 'Miscompras.html')
-def Producto(request, id):
-    print(id)
-    return render(request, 'Producto.html')
 # Create your views here.
