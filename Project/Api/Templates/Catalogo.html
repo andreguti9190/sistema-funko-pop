@@ -1,12 +1,18 @@
 {% extends 'Base.html' %}
 {% block title %}Catálogo - Universo Pop{% endblock %}
+
 {% block content %}
-{% for producto in productos %}
+
+<div class="productos_destacados">
+  <h2 class="seccion-titulo">Catálogo</h2>
+  {% for producto in productos %}
     <div class="producto">
-        <img src="{{ producto.imagen.url }}" alt="{{ producto.nombre }}" height="300px">
-        <h3>{{ producto.nombre }}</h3>
-        <p>Descripción: {{ producto.descripcion }}</p>
-        <p>Precio: ${{ producto.precio }}</p>
+      <img src="{{ producto.imagen.url }}" alt="{{ producto.nombre }}">
+      <h4>{{ producto.nombre }}</h4>
+      <p>{{ producto.descripcion }}</p>
+      <p>$ {{ producto.precio }}</p>
     </div>
-{% endfor %}
+  {% endfor %}
+</div>
+
 {% endblock %}

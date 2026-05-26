@@ -1,17 +1,33 @@
 {% extends 'Base.html' %}
-{% block title %}Ingresar - Universo Pop{% endblock %}
+{% block title %}Panel Admin - Universo Pop{% endblock %}
 
 {% block content %}
-    <a href="{% url 'crear_producto' %}">Crear Producto</a>
-    {% if productos %}
-    {% for prod in productos %}
-        <h4>{{prod.nombre}}</h4>
-        <img src="{{ prod.imagen.url }}" alt="{{ prod.nombre }}" height="300px">
-        <p>Descripción: {{ prod.descripcion }}</p>
-        <a href="{% url 'update_producto' prod.id %}">Actualizar</a>
-        <a href="{% url 'delete_producto' prod.id %}">Eliminar</a>
-    {% endfor %}
-    {% else %}
-        <h4>NO hay productos</h4>
-    {% endif %}
+
+<div class="admin-panel">
+  <div class="admin-header">
+    <h2 class="seccion-titulo-dark">Panel Admin</h2>
+    <a href="{% url 'crear_producto' %}" class="btn-admin">+ Crear Producto</a>
+  </div>
+
+  {% if productos %}
+    <div class="admin-grid">
+      {% for prod in productos %}
+        <div class="admin-card">
+          <img src="{{ prod.imagen.url }}" alt="{{ prod.nombre }}">
+          <h4>{{ prod.nombre }}</h4>
+          <p>{{ prod.descripcion }}</p>
+          <p class="admin-precio">$ {{ prod.precio }}</p>
+          <div class="admin-acciones">
+            <a href="{% url 'update_producto' prod.id %}" class="btn-actualizar">Actualizar</a>
+            <a href="{% url 'delete_producto' prod.id %}" class="btn-eliminar">Eliminar</a>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="admin-vacio">No hay productos cargados.</p>
+  {% endif %}
+
+</div>
+
 {% endblock %}

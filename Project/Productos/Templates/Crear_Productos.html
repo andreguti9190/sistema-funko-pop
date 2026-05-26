@@ -1,10 +1,15 @@
 {% extends 'Base.html' %}
-{% block title %}Ingresar - Universo Pop{% endblock %}
+{% block title %}Crear Producto - Universo Pop{% endblock %}
 
 {% block content %}
-   <form method="post" enctype="multipart/form-data">
-        {% csrf_token %}
-        {{ form }}
-        <button type="submit">Guardar</button>
-   </form>
+
+<div class="form-container">
+  <h2 class="form-title">Crear Producto</h2>
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Guardar</button>
+  </form>
+</div>
+
 {% endblock %}

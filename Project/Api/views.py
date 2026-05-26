@@ -10,7 +10,7 @@ from Productos.models import Productos
 
 def Inicio(request):
     data = {}
-    productos = Productos.objects.order_by('-id')[:3]
+    productos = Productos.objects.order_by('-id')[:4]
     data['productos'] = productos
     return render(request, 'Inicio.html',data)
 
