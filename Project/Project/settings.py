@@ -78,7 +78,7 @@ WSGI_APPLICATION = 'Project.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
-        'NAME': 'universopop',
+        'NAME': 'universopopdb',
         'USER': 'pop',
         'PASSWORD': 'eQqSgw2dg3CzWbuRr7iONHl0iieRD5Qm',
         'HOST': 'dpg-d8hl4jjbc2fs739d0peg-a',
