@@ -4,6 +4,10 @@ python manage.py migrate
 
 python manage.py shell << EOF
 from django.contrib.auth import get_user_model
+from Api.models import Rol
+
+for nombre in ["user", "admin"]:
+    Rol.objects.get_or_create(Nombre=nombre)
 
 User = get_user_model()
 
