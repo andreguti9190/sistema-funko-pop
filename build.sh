@@ -7,7 +7,7 @@ from django.contrib.auth import get_user_model
 from Api.models import Rol
 
 for nombre in ["user", "admin"]:
-    Rol.objects.get_or_create(Nombre=nombre)
+    Rol.objects.get_or_create(nombre_rol=nombre)
 
 User = get_user_model()
 
