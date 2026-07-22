@@ -1,4 +1,7 @@
-pip install -r ../requirements.txt
+pip install -r ./requirements.txt
+
+cd ./Project
+
 python manage.py collectstatic --noinput
 python manage.py migrate
 
@@ -17,5 +20,4 @@ if not User.objects.filter(username='admin').exists():
         'universo.pop226@gmail.com',
         'universopop226'
     )
-
 EOF
