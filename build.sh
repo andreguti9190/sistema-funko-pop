@@ -20,6 +20,6 @@ try:
             'universo.pop226@gmail.com',
             'universopop226'
         )
-except err:
+except:
     print("Datos fueron creados anteriormente")
 EOF
